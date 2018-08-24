@@ -2,6 +2,8 @@ package com.agus757;
 
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.util.Properties;
 import java.util.logging.ConsoleHandler;
 import java.util.logging.FileHandler;
 import java.util.logging.Handler;
@@ -14,29 +16,69 @@ import java.util.logging.SimpleFormatter;
 public class Main {
 
     private final static Logger logger = Logger.getLogger("com.agus757");
+    //private final static String configDir = ""; 
+    private final static String configDir = "/etc/probe-iptv/"; 
+    //private final static String logDir = "";
+    private final static String logDir = "/var/log/probe-iptv/"; 
+    
+    private static String multicastGroup;    
+    private static String listenInterface;
+    private static int multicastPort;
+    private static String logFile;
+    
     
     public static void main(String[] args) {    	
     	
-        try {
-        	LogManager.getLogManager().readConfiguration(new FileInputStream("logging.properties"));
-            Handler consoleHandler = new ConsoleHandler();
-            Handler fileHandler = new FileHandler("logger.log", false);
-            SimpleFormatter simpleFormatter = new SimpleFormatter();
-            //XMLFormatter xmlFormatter = new XMLFormatter();
-            fileHandler.setFormatter(simpleFormatter);
-            logger.addHandler(fileHandler);
-            consoleHandler.setLevel(Level.ALL);
-            fileHandler.setLevel(Level.ALL);
-            logger.log(Level.INFO, "Programa inicializado");
-
-            Raspberry.id = Integer.parseInt(args[5]);
-            
-            TransportStreamAnalyzer transportStreamAnalyzer = new TransportStreamAnalyzer();
-            transportStreamAnalyzer.analyze(args[1], 56000, args[3]);
-            
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    	Main.readProperties();
+    	Main.readLoggingProperties();        
+          
+    	//System.out.println(Main.configDir);
+    	
+        TransportStreamAnalyzer transportStreamAnalyzer = new TransportStreamAnalyzer();
+        transportStreamAnalyzer.analyze(Main.multicastGroup, Main.multicastPort, Main.listenInterface);
+               
     }
+    
+    
+    public static void readProperties() {    	
+    	String filePath = Main.configDir + "config.properties";
+    	Properties properties = new Properties();
+    	
+    	try(InputStream inputStream = new FileInputStream(filePath)) {
+    		
+    		properties.load(inputStream);
+    		
+    		Main.multicastGroup = properties.getProperty("network.multicast.group");
+    		Main.multicastPort = Integer.parseInt(properties.getProperty("network.multicast.port"));
+    		Main.listenInterface = properties.getProperty("network.interface.listen");
+    		Main.logFile = properties.getProperty("log.file");
+    		Raspberry.id = Integer.parseInt(properties.getProperty("raspberry.id"));
+    		
+    	} catch (IOException e) {
+    		e.printStackTrace();
+    	}
+    	    	
+    }
+    
+    public static void readLoggingProperties() {
+    	
+
+      	try {
+      		LogManager.getLogManager().readConfiguration(new FileInputStream(Main.configDir + "logging.properties"));
+	        Handler consoleHandler = new ConsoleHandler();
+	        Handler fileHandler = new FileHandler(Main.logDir + Main.logFile, false);
+	        SimpleFormatter simpleFormatter = new SimpleFormatter();
+	        fileHandler.setFormatter(simpleFormatter);
+	        logger.addHandler(fileHandler);
+	        consoleHandler.setLevel(Level.ALL);
+	        fileHandler.setLevel(Level.ALL);
+	        logger.log(Level.INFO, "Programa inicializado");
+      	
+      	} catch (IOException e) {
+      		e.printStackTrace();
+      	}
+	    	
+    	
+    }
+    
 }
