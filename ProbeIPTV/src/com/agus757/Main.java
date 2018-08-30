@@ -36,7 +36,10 @@ public class Main {
     	
         TransportStreamAnalyzer transportStreamAnalyzer = new TransportStreamAnalyzer();
         transportStreamAnalyzer.analyze(Main.multicastGroup, Main.multicastPort, Main.listenInterface);
-               
+            
+        
+        
+        
     }
     
     

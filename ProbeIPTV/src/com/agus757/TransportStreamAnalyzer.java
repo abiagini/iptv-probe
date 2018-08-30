@@ -40,7 +40,7 @@ public class TransportStreamAnalyzer {
 
                 processContinuityCounter(transportStreamHeader);
 
-            }
+            }    
 
         }
 
