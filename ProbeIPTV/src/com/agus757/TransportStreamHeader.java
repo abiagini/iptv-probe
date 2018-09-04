@@ -8,7 +8,7 @@ public class TransportStreamHeader {
     protected int transportPriority;
     protected int pid;
     protected int transportScramblingControl;
-    protected int acaptationField;
+    protected int acaptationFieldControl;
     protected int continuityCount;
 
     public int getSyncByte() {
@@ -59,12 +59,12 @@ public class TransportStreamHeader {
         this.transportScramblingControl = transportScramblingControl;
     }
 
-    public int getAcaptationField() {
-        return acaptationField;
+    public int getAcaptationFieldControl() {
+        return acaptationFieldControl;
     }
 
-    public void setAcaptationField(int acaptationField) {
-        this.acaptationField = acaptationField;
+    public void setAcaptationFieldControl(int acaptationField) {
+        this.acaptationFieldControl = acaptationField;
     }
 
     public int getContinuityCount() {

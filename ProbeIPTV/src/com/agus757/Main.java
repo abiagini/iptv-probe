@@ -16,10 +16,10 @@ import java.util.logging.SimpleFormatter;
 public class Main {
 
     private final static Logger logger = Logger.getLogger("com.agus757");
-    //private final static String configDir = ""; 
-    private final static String configDir = "/etc/probe-iptv/"; 
-    //private final static String logDir = "";
-    private final static String logDir = "/var/log/probe-iptv/"; 
+    private final static String configDir = ""; 
+    //private final static String configDir = "/etc/probe-iptv/"; 
+    private final static String logDir = "";
+    //private final static String logDir = "/var/log/probe-iptv/"; 
     
     private static String multicastGroup;    
     private static String listenInterface;
@@ -30,9 +30,7 @@ public class Main {
     public static void main(String[] args) {    	
     	
     	Main.readProperties();
-    	Main.readLoggingProperties();        
-          
-    	//System.out.println(Main.configDir);
+    	Main.readLoggingProperties();
     	
         TransportStreamAnalyzer transportStreamAnalyzer = new TransportStreamAnalyzer();
         transportStreamAnalyzer.analyze(Main.multicastGroup, Main.multicastPort, Main.listenInterface);
