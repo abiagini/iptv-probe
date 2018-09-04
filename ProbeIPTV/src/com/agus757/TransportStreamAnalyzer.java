@@ -49,6 +49,15 @@ public class TransportStreamAnalyzer {
                 
                 if (transportStreamHeader.getPid() == 0) {
                 	this.proccessProgramAssociationTable(transportStreamHeader, packet);
+                } else if (transportStreamHeader.getPid() == 1) {
+                	this.pidType.put(1, "CAT");
+                	// Aca debería procesar la CAT
+                } else if (transportStreamHeader.getPid() == 2) {
+                	this.pidType.put(2, "TSDT");
+                	// Aca debería procesar la TSDT
+                } else if (transportStreamHeader.getPid() == 8191) {
+                	// NULL PACKET
+                	this.pidType.put(8191, "NULL");
                 }
                 
                 if (this.packetHasPayload) {
@@ -56,7 +65,7 @@ public class TransportStreamAnalyzer {
                 	if (this.programAssociationTable.programExists(transportStreamHeader.getPid()) && patDecoded) {
                 		this.proccessProgramMapTable(transportStreamHeader, packet);
                 	}
-                	
+                	                	
                 }
 
             }    
@@ -125,7 +134,7 @@ public class TransportStreamAnalyzer {
         try {
             if (delta == 0 && this.continuityCounterRepeated.get(pid)) {
                 this.continuityCounter.put(pid, this.continuityCounter.get(pid) + 1);                
-                this.logContinuityError();
+                this.logContinuityError(pid);
             } else if (delta == 0 && !this.continuityCounterRepeated.get(pid)) {
                 this.continuityCounterRepeated.put(pid, true);
             }
@@ -133,7 +142,7 @@ public class TransportStreamAnalyzer {
             if (delta != 1 && delta != -15 && delta != 0) {
                 this.continuityCounter.put(pid, this.continuityCounter.get(pid) + 1);
                 this.continuityCounterRepeated.put(pid, false);                
-                this.logContinuityError();
+                this.logContinuityError(pid);
             } else {
                 this.continuityCounterRepeated.put(pid, false);
             }
@@ -143,7 +152,7 @@ public class TransportStreamAnalyzer {
 
     }
 
-    protected void logContinuityError()
+    protected void logContinuityError(int pid)
     {
     	this.unixTime = System.currentTimeMillis() / 1000L;
     	
@@ -151,13 +160,16 @@ public class TransportStreamAnalyzer {
     			Raspberry.id + 
     			" " + this.unixTime + 
     			" " + ThreadLocalRandom.current().nextInt(0,999999) + 
-    			" continuity_error"    			
+    			" continuity_error" + 
+    			" " + pid + 
+    			" " + this.pidType.get(pid)
     	);
     }
     
     private void proccessProgramAssociationTable(TransportStreamHeader transportStreamHeader, byte packet[]) {
     	
     	this.patDecoded = true;
+    	this.pidType.put(0, "PAT");
     	
     	this.programAssociationTable.setTableId(packet[this.payloadBegin] & 0xff);
     	this.programAssociationTable.setSectionSyntaxIndicator((packet[this.payloadBegin + 1] & 0x80) >> 7);
@@ -175,7 +187,12 @@ public class TransportStreamAnalyzer {
     		
     		if (!this.programAssociationTable.programExists(pid)) {
     			this.programAssociationTable.setProgram(programNumber, pid);
-    			this.pidType.put(pid, "Program Map Table");
+    			
+    			if (programNumber == 0) {
+    				this.pidType.put(pid, "NIT");
+    			} else {     			
+    				this.pidType.put(pid, "PMT");
+    			}
     		}
     	}
     	
@@ -200,7 +217,7 @@ public class TransportStreamAnalyzer {
     		
     		if (!programMapTable.elementaryStreamExists(elementaryStreamPid)) {
         		programMapTable.addElementaryStream(elementaryStreamPid, streamType);
-        		this.pidType.put(elementaryStreamPid, "Elementary Stream");        		
+        		this.pidType.put(elementaryStreamPid, "ES");        		
         	}
     		
     	}
