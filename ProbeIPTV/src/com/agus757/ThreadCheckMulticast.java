@@ -44,13 +44,10 @@ public class ThreadCheckMulticast extends Thread{
 
 	private void logMissingMulticast(boolean missing) {
 		
-		long unixTime = System.currentTimeMillis() / 1000L;
-		String eventType = (missing) ? "multicast_missing" : "multicast_restored";
+		String eventType = (missing) ? "multicast_missing" : "multicast_recived";
 		
 		logger.log(Level.WARNING,
-				Raspberry.id + 
-				" " + unixTime +
-				" " + ThreadLocalRandom.current().nextInt(0,999999) +
+				Raspberry.id +				
 				" " + eventType 
 		);		
 	}

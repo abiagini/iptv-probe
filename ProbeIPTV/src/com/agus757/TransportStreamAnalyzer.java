@@ -157,9 +157,7 @@ public class TransportStreamAnalyzer {
     	this.unixTime = System.currentTimeMillis() / 1000L;
     	
     	logger.log(Level.WARNING, 
-    			Raspberry.id + 
-    			" " + this.unixTime + 
-    			" " + ThreadLocalRandom.current().nextInt(0,999999) + 
+    			Raspberry.id +		    			 
     			" continuity_error" + 
     			" " + pid + 
     			" " + this.pidType.get(pid)
