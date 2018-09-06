@@ -1,5 +1,6 @@
 package com.agus757;
 
+import java.text.DecimalFormat;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -7,6 +8,7 @@ import java.util.logging.Logger;
 public class ThreadCheckMulticast extends Thread{
 	
 	private final static Logger logger = Logger.getLogger("com.agus757.ThreadCheckMulticast");
+	private static DecimalFormat df3 = new DecimalFormat("#.##");
 	
 	public void run() {
 		try {
@@ -19,7 +21,7 @@ public class ThreadCheckMulticast extends Thread{
 		while (true) {
 			multicastMissing = checkMukticastMissing(multicastMissing);		
 			try {
-				Thread.sleep(1000);
+				Thread.sleep(10000);
 			} catch (InterruptedException e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
@@ -31,24 +33,27 @@ public class ThreadCheckMulticast extends Thread{
 		long delta;
 		delta = System.currentTimeMillis() - Multicast.lastPacketInMillis ;
 		if (delta >= 1000) {							
-			this.logMissingMulticast(true);			
+			this.logMissingMulticast(true, delta);			
 			multicastMissing = true;			
-		} else {
-			if (multicastMissing) {					
-				multicastMissing = false;
-				this.logMissingMulticast(multicastMissing);
-			}
+		} else {							
+			multicastMissing = false;
+			this.logMissingMulticast(multicastMissing, delta);			
 		}		
 		return multicastMissing;
 	}
 
-	private void logMissingMulticast(boolean missing) {
+	private void logMissingMulticast(boolean missing, long delta) {
+		
 		
 		String eventType = (missing) ? "multicast_missing" : "multicast_recived";
+		double lastRecived =(double) delta / 60000;
+		
+		
 		
 		logger.log(Level.WARNING,
 				Raspberry.id +				
-				" " + eventType 
+				" " + eventType +
+				" " + df3.format(lastRecived) 
 		);		
 	}
 
