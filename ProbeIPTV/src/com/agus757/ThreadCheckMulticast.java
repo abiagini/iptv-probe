@@ -45,12 +45,13 @@ public class ThreadCheckMulticast extends Thread{
 	private void logMissingMulticast(boolean missing, long delta) {
 		
 		
-		String eventType = (missing) ? "multicast_missing" : "multicast_recived";
+		String eventType = (missing) ? "multicast_missing" : "multicast_received";
 		double lastRecived =(double) delta / 60000;
 		
+		Level level = (missing) ? Level.WARNING : Level.INFO;
 		
 		
-		logger.log(Level.WARNING,
+		logger.log(level,
 				Raspberry.id +				
 				" " + eventType +
 				" " + df3.format(lastRecived) 
