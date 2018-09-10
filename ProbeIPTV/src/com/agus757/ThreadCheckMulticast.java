@@ -9,6 +9,7 @@ public class ThreadCheckMulticast extends Thread{
 	
 	private final static Logger logger = Logger.getLogger("com.agus757.ThreadCheckMulticast");
 	private static DecimalFormat df3 = new DecimalFormat("#.##");
+	private String multicastName;
 	
 	public void run() {
 		try {
@@ -28,6 +29,8 @@ public class ThreadCheckMulticast extends Thread{
 			}
 		}
 	}
+	
+	
 
 	private boolean checkMukticastMissing(boolean multicastMissing) {
 		long delta;
@@ -54,8 +57,21 @@ public class ThreadCheckMulticast extends Thread{
 		logger.log(level,
 				Raspberry.id +				
 				" " + eventType +
+				" " + this.getName() + 
 				" " + df3.format(lastRecived) 
 		);		
+	}
+
+
+
+	public String getMulticastName() {
+		return multicastName;
+	}
+
+
+
+	public void setMulticastName(String multicastName) {
+		this.multicastName = multicastName;
 	}
 
 }

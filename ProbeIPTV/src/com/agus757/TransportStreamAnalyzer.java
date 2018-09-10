@@ -12,6 +12,7 @@ public class TransportStreamAnalyzer {
 
     private final static Logger logger = Logger.getLogger("com.agus757.TransportStreamAnalyzer");
 
+    protected String name;
     protected ProgramAssociationTable programAssociationTable = new ProgramAssociationTable();
     protected Multicast multicast;
     protected HashMap<Integer, Integer> continuityCounter = new HashMap<>();
@@ -28,11 +29,12 @@ public class TransportStreamAnalyzer {
         logger.log(Level.WARNING, "Holis desde TransportStreamAnalyzer");
     }
 
-    public void analyze(String group, int port, String listenInterface){
+    public void analyze(String name, String group, int port, String listenInterface){
+    	this.name = name;
         DatagramPacket datagramPacket;
         TransportStreamHeader transportStreamHeader;
         AdaptationField  adaptationField;
-        this.multicast = new Multicast(port, group, listenInterface, 1316);
+        this.multicast = new Multicast(this.name, port, group, listenInterface, 1316);
         multicast.createSocket();
 
         while (true){
@@ -158,7 +160,8 @@ public class TransportStreamAnalyzer {
     	
     	logger.log(Level.WARNING, 
     			Raspberry.id +		    			 
-    			" continuity_error" + 
+    			" continuity_error" +
+    			" " + this.name + 
     			" " + pid + 
     			" " + this.pidType.get(pid)
     	);

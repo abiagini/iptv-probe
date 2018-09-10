@@ -6,6 +6,7 @@ import java.net.MulticastSocket;
 
 public class Multicast {
 
+	protected String name;
     protected int port;
     protected String group;
     protected String listenInterface;
@@ -15,8 +16,9 @@ public class Multicast {
     public static long lastPacketInMillis;
     protected Thread threadCheckMulticast = new ThreadCheckMulticast();
 
-    public Multicast (int port, String group, String listenInterface, int packetLength)
+    public Multicast (String name, int port, String group, String listenInterface, int packetLength)
     {
+    	this.name = name;
         this.port =  port;
         this.group  = group;
         this.listenInterface = listenInterface;
@@ -31,7 +33,9 @@ public class Multicast {
         try {
             this.multicastSocket = new MulticastSocket(this.port);
             this.multicastSocket.setInterface(InetAddress.getByName(this.listenInterface));
-            this.multicastSocket.joinGroup(InetAddress.getByName(this.group));
+            this.multicastSocket.joinGroup(InetAddress.getByName(this.group));         
+            this.threadCheckMulticast.setName(name);            
+            
             this.threadCheckMulticast.start();
         } catch (Exception e) {
             e.printStackTrace();
