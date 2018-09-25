@@ -59,7 +59,7 @@ public class TransportStreamAnalyzer {
                 	// Aca debería procesar la TSDT
                 } else if (transportStreamHeader.getPid() == 8191) {
                 	// NULL PACKET
-                	this.pidType.put(8191, "NULL");
+                	this.pidType.put(8191, "null");
                 }
                 
                 if (this.packetHasPayload) {

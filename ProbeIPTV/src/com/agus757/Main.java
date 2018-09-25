@@ -21,10 +21,10 @@ import java.util.logging.SimpleFormatter;
 public class Main {
 
     private final static Logger logger = Logger.getLogger("com.agus757");
-    private final static String configDir = ""; 
-    //private final static String configDir = "/etc/probe-iptv/"; 
-    private final static String logDir = "";
-    //private final static String logDir = "/var/log/probe-iptv/"; 
+    //private final static String configDir = ""; 
+    private final static String configDir = "/etc/probe-iptv/"; 
+    //private final static String logDir = "";
+    private final static String logDir = "/var/log/probe-iptv/"; 
     
     private static HashMap<Integer, MulticastConfig> multicastConfigs = new HashMap<>();
     private static TransportStreamAnalyzerThread threads[] = new TransportStreamAnalyzerThread[5];
@@ -39,9 +39,7 @@ public class Main {
     	Main.readProperties();
     	Main.readLoggingProperties();
     	
-        //TransportStreamAnalyzer transportStreamAnalyzer = new TransportStreamAnalyzer();
-        //transportStreamAnalyzer.analyze(Main.multicastGroup, Main.multicastPort, Main.listenInterface);
-            
+    	
         Iterator<Entry<Integer, MulticastConfig>> multicastConfigIterator = multicastConfigs.entrySet().iterator();
         while (multicastConfigIterator.hasNext()) {
         	Map.Entry<Integer, MulticastConfig> entry = multicastConfigIterator.next();
@@ -67,7 +65,7 @@ public class Main {
     		
     		int i = 1;
     		
-    		while (i <= 2) {
+    		while (i <= 5) {
     			if (properties.containsKey("network.multicast.group." + i)) {
     				Main.multicastConfigs.put(i, new MulticastConfig(
     					properties.getProperty("network.multicast.name."+i),
