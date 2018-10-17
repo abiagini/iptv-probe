@@ -32,7 +32,7 @@ public class Multicast {
     {
         try {
             this.multicastSocket = new MulticastSocket(this.port);
-            this.multicastSocket.setInterface(InetAddress.getByName(this.listenInterface));
+            
             this.multicastSocket.joinGroup(InetAddress.getByName(this.group));         
             this.threadCheckMulticast.setName(name);            
             
