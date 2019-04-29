@@ -22,10 +22,10 @@ import java.util.logging.SimpleFormatter;
 public class Main {
 
     private final static Logger logger = Logger.getLogger("com.agus757");
-    //private final static String configDir = ""; 
-    private final static String configDir = "/etc/probe-iptv/"; 
-    //private final static String logDir = "";
-    private final static String logDir = "/var/log/probe-iptv/"; 
+    private final static String configDir = ""; 
+    //private final static String configDir = "/etc/probe-iptv/"; 
+    private final static String logDir = "";
+    //private final static String logDir = "/var/log/probe-iptv/"; 
     
     private static HashMap<Integer, MulticastConfig> multicastConfigs = new HashMap<>();
     private static TransportStreamAnalyzerThread threads[] = new TransportStreamAnalyzerThread[5];
