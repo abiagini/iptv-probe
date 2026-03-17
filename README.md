@@ -1,45 +1,40 @@
-**Edit a file, create a new file, and clone from Bitbucket in under 2 minutes**
+# ProbeIPTV
 
-When you're done, you can delete the content in this README and update the file with details for others getting started with your repository.
+ProbeIPTV is a Java-based application designed to analyze and monitor Multicast IPTV Transport Streams (MPEG-TS). It checks the health of the stream by looking into standard MPEG-TS parameters such as Continuity Counter, Sync Bytes, and the repetition rates of PAT (Program Association Table) and PMT (Program Map Table) tables, as well as calculating the bitrate of the stream.
 
-*We recommend that you open this README in another tab as you perform the tasks below. You can [watch our video](https://youtu.be/0ocf7u76WSo) for a full demo of all the steps in this tutorial. Open the video in a new tab to avoid leaving Bitbucket.*
+## Features
 
----
+*   **Multicast Stream Reception:** Listens to configured multicast groups and ports to receive UDP packets.
+*   **MPEG-TS Parsing:** Parses Transport Stream headers, Adaptation Fields, and Payloads.
+*   **Error Detection:**
+    *   **Continuity Counter Errors:** Detects missing or out-of-sequence packets.
+    *   **Sync Byte Errors:** Identifies loss of synchronization in the TS stream.
+    *   **Table Repetition Errors:** Monitors the repetition rates of PAT and PMT tables and logs warnings if they exceed thresholds (e.g., 500ms).
+*   **Bitrate Calculation:** Calculates and logs the bitrate (in Mbps) of the monitored stream.
+*   **Multi-threading:** Can monitor multiple multicast streams concurrently using separate threads.
+*   **Configurable:** Uses properties files (`config.properties` and `logging.properties`) for easy configuration of multicast groups, listening interfaces, logging, and application parameters.
 
-## Edit a file
+## Project Structure
 
-You’ll start by editing this README file to learn how to edit a file in Bitbucket.
+*   `src/com/agus757/`: Contains the Java source code.
+    *   `Main.java`: The entry point of the application. Reads configurations and starts the analyzer threads.
+    *   `TransportStreamAnalyzer.java`: The core logic for parsing and analyzing the MPEG-TS packets.
+    *   `TransportStreamAnalyzerThread.java`: A thread wrapper for running the analyzer.
+    *   `Multicast.java`: Handles the UDP multicast socket connection and packet reception.
+    *   `MulticastConfig.java`: Configuration model for multicast streams.
+    *   `TransportStreamHeader.java`, `AdaptationField.java`, `ProgramAssociationTable.java`, etc.: Models representing the various components of the MPEG-TS protocol.
+    *   `Raspberry.java`: Simple configuration holder for a probe ID.
 
-1. Click **Source** on the left side.
-2. Click the README.md link from the list of files.
-3. Click the **Edit** button.
-4. Delete the following text: *Delete this line to make a change to the README from Bitbucket.*
-5. After making your change, click **Commit** and then **Commit** again in the dialog. The commit page will open and you’ll see the change you just made.
-6. Go back to the **Source** page.
+## Setup and Configuration
 
----
+1.  **Prerequisites:** Java Runtime Environment (JRE) installed.
+2.  **Configuration Files:**
+    The application expects configuration files in the root directory (or as specified in `Main.java` if modified).
+    *   `config.properties`: Define your network interface, multicast groups, and logging file.
+    *   `logging.properties`: Standard Java logging configuration.
+3.  **Compilation & Execution:**
+    Compile the Java source files and run `com.agus757.Main`. Ensure the required properties files are in the working directory.
 
-## Create a file
+## Logging
 
-Next, you’ll add a new file to this repository.
-
-1. Click the **New file** button at the top of the **Source** page.
-2. Give the file a filename of **contributors.txt**.
-3. Enter your name in the empty file space.
-4. Click **Commit** and then **Commit** again in the dialog.
-5. Go back to the **Source** page.
-
-Before you move on, go ahead and explore the repository. You've already seen the **Source** page, but check out the **Commits**, **Branches**, and **Settings** pages.
-
----
-
-## Clone a repository
-
-Use these steps to clone from SourceTree, our client for using the repository command-line free. Cloning allows you to work on your files locally. If you don't yet have SourceTree, [download and install first](https://www.sourcetreeapp.com/). If you prefer to clone from the command line, see [Clone a repository](https://confluence.atlassian.com/x/4whODQ).
-
-1. You’ll see the clone button under the **Source** heading. Click that button.
-2. Now click **Check out in SourceTree**. You may need to create a SourceTree account or log in.
-3. When you see the **Clone New** dialog in SourceTree, update the destination path and name if you’d like to and then click **Clone**.
-4. Open the directory you just created to see your repository’s files.
-
-Now that you're more familiar with your Bitbucket repository, go ahead and add a new file locally. You can [push your change back to Bitbucket with SourceTree](https://confluence.atlassian.com/x/iqyBMg), or you can [add, commit,](https://confluence.atlassian.com/x/8QhODQ) and [push from the command line](https://confluence.atlassian.com/x/NQ0zDQ).
+ProbeIPTV uses `java.util.logging`. It logs standard information (like calculated bitrates) and warnings (for detected TS errors such as continuity errors, sync loss, PAT/PMT errors) to both the console and a specified log file (e.g., `logger.log`).
